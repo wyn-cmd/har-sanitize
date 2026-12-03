@@ -318,6 +318,9 @@ def format_counter(counter):
 
 def summarize(har):
     entries = [entry for entry in iter_entries(har) if isinstance(entry, dict)]
+    # nothing to count, return an empty summary
+    if not entries:
+        return {}
     hosts = {}
     buckets = {"2xx": 0, "3xx": 0, "4xx": 0, "5xx": 0, "other": 0}
     timings = []
