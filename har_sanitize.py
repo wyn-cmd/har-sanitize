@@ -452,6 +452,9 @@ def default_options():
 
 
 def load_har(path):
+    # Ensure file has correct extension
+    if not path.endswith(".har"):
+        raise ValueError("File must have .har extension")
     with open(path, "r", encoding="utf-8") as handle:
         return json.load(handle)
 
