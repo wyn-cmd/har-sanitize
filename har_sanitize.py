@@ -297,7 +297,20 @@ def total_findings(counter):
     return sum(counter[key] for key in ("headers", "cookies", "query", "body", "text"))
 
 
+def positive_count(counter, key):
+    # A hand built counter can miss a key or hold a bad value, so read each
+    # count defensively and treat anything but a positive integer as zero.
+    value = counter.get(key) if isinstance(counter, dict) else None
+    if isinstance(value, bool) or not isinstance(value, int):
+        return 0
+    return value if value > 0 else 0
+
+
 def format_counter(counter):
+    counter = {
+        key: positive_count(counter, key)
+        for key in ("headers", "cookies", "query", "body", "text", "content")
+    }
     parts = []
     if counter["headers"]:
         parts.append("%d header values" % counter["headers"])
