@@ -123,6 +123,8 @@ def redact_query(url, counter):
 
 def redact_query_pairs(pairs, counter):
     # HAR duplicates the query string as a structured array; clean that too.
+    if isinstance(pairs, tuple):
+        pairs = list(pairs)
     if not isinstance(pairs, list):
         return
     for pair in pairs:
