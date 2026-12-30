@@ -330,6 +330,8 @@ def format_counter(counter):
 
 
 def summarize(har):
+    if not isinstance(har, dict):
+        return {}
     entries = [entry for entry in iter_entries(har) if isinstance(entry, dict)]
     # nothing to count, return an empty summary
     if not entries:
